@@ -32,9 +32,21 @@ def test_openapi_published(client):
     assert client.get("/openapi.json").json() == spec
 
 
-def test_errors_and_demo(client):
-    assert "두리" in client.get("/").text
+def test_student_demo(client):
+    page = client.get("/").text
+    assert "두리" in page
+    assert 'id="presets"' not in page and "별명" not in page
+    assert 'id="expression"' in page and 'id="caption"' in page
     assert client.get("/demo/client.js").status_code == 200
+    assert client.get("/demo/style.css").status_code == 200
+    for face in ("smile", "listen", "cheer", "neutral", "calm", "worry"):
+        response = client.get(f"/demo/faces/{face}.png")
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/png"
+        assert response.content.startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_errors(client):
     for status, response in [
         (
             422,
