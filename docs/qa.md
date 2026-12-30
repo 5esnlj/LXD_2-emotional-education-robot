@@ -1,5 +1,7 @@
 # 구현 후 인수 테스트
 
+> 이 문서는 v0.2 기준입니다. 학생 화면의 변경 사항과 추가 테스트는 [v0.3 대화 규칙](solar.md)을 참고하세요.
+
 ## 가장 먼저 돌릴 시나리오
 
 테스트마다 빈 임시 저장소, AI_MODE=local, 가짜 시계를 사용한다. fixtures/journey.json의 start를 POST /sessions에 보내고 201, 02, revision 0을 확인한다. events를 순회하며 fromState를 확인하고 **body만** /events에 보낸다. 매번 expectedStatus와 expectedState를 비교한다. 200이면 revision이 1 증가해야 한다. 29에서 saved, 마지막 204에서 빈 본문, GET에서 404, 파일에는 express 문구 한 건을 기대한다. 이 사례의 고정 UUID는 테스트 전용이다.

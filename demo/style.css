@@ -135,7 +135,7 @@ button:active:enabled {transform: translateY(3px)}
 }
 #choices.home button:not(.minor) svg {width: 2.4em; height: 2.4em}
 #choices.home [data-id="journey"] {--edge: #eda9bd}
-#choices.home [data-id="regulate"] {--edge: #81c9ca}
+#choices.home [data-id="games"], #choices.home [data-id="regulate"] {--edge: #81c9ca}
 #choices.home .minor {background: #f7f8ff; min-width: 7.5em}
 #choices.cards {width: min(100%, 90vh, 900px)}
 #choices.cards button {min-width: calc((100% - var(--gap)*2) / 3); padding-inline: .7em}
@@ -295,4 +295,24 @@ footer {
   .menu #choices.home button:not(.minor) {min-height: max(42px, 10.5vh); padding: .22em .3em}
   .menu #choices.home button:not(.minor) svg {width: 1.5em; height: 1.5em}
   .menu #choices.home .minor {padding-inline: .6em}
+}
+
+#controls.highlight button[data-id="help"] {
+  background: #fff2f6;
+  outline: 3px solid #bf4e7d;
+  outline-offset: 2px;
+}
+#choices.cards [data-id="sorry"] {background: #ffdec3; --edge: #e0af8b}
+#choices.word-game button:not([data-id="back"]) {background: #fff; color: #383461}
+#choices.word-game button[data-id="pair"] {background: #ffd7e6; --edge: #e2a5bd}
+#choices.word-game button[data-id="duel"] {background: #bef1e3; --edge: #81c9ca}
+#choices.word-game button[data-id="back"] {font-size: clamp(17px, 2.6vmin, 28px); min-height: 44px}
+@media (orientation: landscape) and (max-height: 560px) {
+  #choices.cards button {min-width: 17%; padding-inline: .55em}
+  #choices.word-game button {font-size: 16px; min-height: 42px}
+  #form:not([hidden]) ~ #choices button:not(:only-child) {min-width: 0; flex: none}
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  #choices.word-game button {width: 100%; font-size: 18px; min-height: 48px}
+  #choices.cards [data-id="free"], #choices.cards [data-id="unknown"] {font-size: 16px}
 }

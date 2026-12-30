@@ -81,12 +81,17 @@ function render(next, message = "다음에 또 만나!") {
   el("status").textContent = saved[view?.saveStatus] || "";
   const controls = (view?.controls ?? []).filter(id => id !== "idle")
     .map(id => ({id, label:controlNames[id]}));
-  const choices = view?.choices ?? [];
+  // On the new home screen the common toolbar already offers regulation.
+  const home = view?.choices.some(item => item.id === "journey") ?? false;
+  const choices = (view?.choices ?? []).filter(item =>
+    !(home && item.id === "regulate" && view.controls.includes("regulate")));
+  el("controls").classList.toggle("highlight", !!view?.emphasizeHelp);
+  el("choices").classList.toggle("word-game", !!view?.phase.startsWith("game"));
   const continuing = controls.filter(item => item.id === "continue");
   buttons("controls", controls.filter(item => item.id !== "continue"), "control");
   if (continuing.length) buttons("choices", continuing, "control");
   else buttons("choices", choices, "choice");
-  el("choices").classList.toggle("home", state === "02" && !continuing.length);
+  el("choices").classList.toggle("home", home && !continuing.length);
   el("choices").classList.toggle("cards", ["06","07"].includes(state));
   showFace(view);
   // Leave room between the eyes for short responses. Longer forms need their own space.
@@ -95,7 +100,7 @@ function render(next, message = "다음에 또 만나!") {
     && el("caption").textContent.length <= 38;
   const main = document.querySelector("main");
   main.classList.toggle("full-face", simple);
-  main.classList.toggle("menu", state === "02" && !continuing.length);
+  main.classList.toggle("menu", home && !continuing.length);
   showGame(view);
   if (view) expireAt(Date.parse(view.expiresAt));
   setPending(false);
@@ -126,7 +131,7 @@ async function start() {
   try {
     const response = await fetch(endpoint, {
       method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({nickname:"친구"})
+      body: JSON.stringify({nickname:"친구", dialogueVersion:"0.3"})
     });
     const data = await response.json();
     if (token !== generation) return;

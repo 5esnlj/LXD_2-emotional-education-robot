@@ -14,8 +14,10 @@ class Settings(BaseSettings):
 
     store_path: Path = Path("data/store.json")
     session_ttl_seconds: int = Field(default=120, gt=0)
-    ai_mode: Literal["local", "remote"] = "local"
+    ai_mode: Literal["local", "remote", "solar"] = "local"
     ai_timeout_seconds: float = Field(default=8, gt=0, le=8)
     ai_base_url: str = ""
     ai_model: str = ""
     ai_api_key: SecretStr = SecretStr("")
+    upstage_api_key: SecretStr = SecretStr("")
+    upstage_reasoning_effort: Literal["none", "low"] = "none"

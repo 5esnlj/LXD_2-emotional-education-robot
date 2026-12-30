@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LXD2 인형 대화 API
-  version: 0.2.0
+  version: 0.3.0
 servers:
 - url: http://127.0.0.1:8000/api/v1
 paths:
@@ -141,6 +141,10 @@ components:
       required:
       - nickname
       properties:
+        dialogueVersion:
+          type: string
+          enum: ['0.2', '0.3']
+          default: '0.2'
         nickname:
           type: string
           minLength: 1
@@ -280,6 +284,9 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Choice'
+        emphasizeHelp:
+          type: boolean
+          default: false
         acceptsText:
           type: boolean
         controls:

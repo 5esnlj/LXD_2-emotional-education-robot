@@ -2,7 +2,7 @@
 
 from app.errors import Problem
 
-from . import local, play
+from . import guidance, local, play
 from .catalog import EMOTIONS
 from .models import Episode, Feeling, Flow, Suggestion
 from .prompts import LABELS
@@ -21,6 +21,8 @@ def next_fact(flow: Flow):
     facts = flow.episode.facts
     if facts.safety == "unknown":
         flow.go("03B", "safety")
+    elif facts.status == "need_event" and facts.safety == "none":
+        flow.go("03B", "need_event")
     elif facts.scope == "unknown":
         flow.go("03B", "scope")
     elif facts.safety == "none":
@@ -60,6 +62,8 @@ def story(flow: Flow, choice: str | None, value: str, suggestion: Suggestion):
         facts.actors = [ep.actor]
     elif phase == "place":
         facts.place = "school" if choice == "school" else "outside"
+    if len(ep.facts.actors) == 1:
+        ep.actor = ep.facts.actors[0]
     next_fact(flow)
 
 
@@ -184,8 +188,16 @@ def control(flow: Flow, value: str):
         flow.pause_point = flow.point
         flow.go("30")
     elif value == "help":
-        flow.play = None
+        flow.play = flow.pause_point = flow.game = None
         flow.go("28")
+    elif value == "regulate" and flow.guided:
+        if flow.point.state == "30":
+            flow.point, flow.pause_point = flow.pause_point, None
+        if flow.play:
+            flow.play.preference = ""
+            flow.go("18")
+        else:
+            play.begin(flow, "interrupt")
     elif value == "regulate":
         play.begin(flow, "interrupt")
 
@@ -210,15 +222,17 @@ def advance(flow: Flow, kind: str, value: str, suggestion: Suggestion | None = N
             "14",
         }:
             choice = "unknown"
-        if not ep and local.is_harm(value):
+        harm = guidance.harm(value) if flow.guided else local.is_harm(value)
+        if not ep and harm:
             return control(flow, "help")
         if ep:
-            if state != "03B" and local.is_harm(value):
+            if state != "03B" and harm:
                 ep.facts.safety = "concern"
                 ep.completed.clear()
                 flow.play = None
                 return flow.go("27A")
-            ep.facts.intense |= local.is_intense(value)
+            if not flow.guided:
+                ep.facts.intense |= local.is_intense(value)
             ep.explore_other |= local.curious(value)
 
     if choice in {"journey", "new"}:
@@ -238,7 +252,7 @@ def advance(flow: Flow, kind: str, value: str, suggestion: Suggestion | None = N
     elif state == "03C":
         confirm(flow, choice)
     elif state == "04":
-        ep.body = LABELS[choice] if choice else value
+        ep.body = "" if choice == "unknown" else (LABELS[choice] if choice else value)
         flow.go("05", mode="self")
     elif state == "05":
         ep.wish = "" if choice else value
@@ -274,7 +288,10 @@ def advance(flow: Flow, kind: str, value: str, suggestion: Suggestion | None = N
     elif "18" <= state <= "22":
         play.advance_play(flow, kind, value)
     elif state == "23":
-        flow.go("25" if choice == "yes" else "24")
+        if flow.point.phase == "review" and choice == "yes":
+            flow.go("23")
+        else:
+            flow.go("25" if choice == "yes" else "24")
     elif state in {"24", "25"}:
         statement(flow, choice, value, suggestion)
     elif state == "26A":
@@ -303,6 +320,6 @@ def advance(flow: Flow, kind: str, value: str, suggestion: Suggestion | None = N
 
     if suggestion.reflection:
         flow.point.reflection = suggestion.reflection
-    if flow.point.state == "29" and state != "30":
+    if flow.point.state == "29" and state != "30" and ep:
         flow.praise = PRAISE[ep.completed[-1]] if ep.completed else THANKS
         flow.save_status = "skipped"

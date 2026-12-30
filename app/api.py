@@ -28,6 +28,7 @@ class Body(BaseModel):
 
 
 class Start(Body):
+    dialogueVersion: Literal["0.2", "0.3"] = "0.2"
     nickname: str = Field(min_length=1, max_length=16, pattern=r"\S")
 
 
@@ -78,6 +79,7 @@ class View(Body):
     face: str
     choices: list[Choice]
     acceptsText: bool
+    emphasizeHelp: bool = False
     controls: list[Control]
     waitSec: int
     saveStatus: Literal["none", "saved", "failed", "skipped"]
@@ -89,17 +91,23 @@ async def health():
     return {"status": "ok"}
 
 
-@router.post("/sessions", status_code=201)
+@router.post("/sessions", status_code=201, response_model_exclude_defaults=True)
 async def start(request: Request, body: Start) -> View:
-    return await request.app.state.sessions.start(body.nickname.strip())
+    return await request.app.state.sessions.start(
+        body.nickname.strip(), body.dialogueVersion
+    )
 
 
-@router.get("/sessions/{sessionId}")
+@router.get("/sessions/{sessionId}", response_model_exclude_defaults=True)
 async def current(request: Request, sessionId: Identifier) -> View:
     return await request.app.state.sessions.current(sessionId)
 
 
-@router.post("/sessions/{sessionId}/events", response_model=View)
+@router.post(
+    "/sessions/{sessionId}/events",
+    response_model=View,
+    response_model_exclude_defaults=True,
+)
 async def submit(request: Request, sessionId: Identifier, body: Event):
     view = await request.app.state.sessions.submit(sessionId, body)
     return view if view else Response(status_code=204)
