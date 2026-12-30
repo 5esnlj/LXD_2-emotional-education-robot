@@ -8,9 +8,21 @@
       "journey",
       "regulate",
       "guide",
-      "finish"
+      "finish",
+      "games",
+      "pair",
+      "duel",
+      "back",
+      "next",
+      "sad",
+      "upset",
+      "happy",
+      "angry",
+      "worried",
+      "afraid",
+      "sorry"
     ],
-    "text": false
+    "text": true
   },
   "03A": {
     "choices": [
@@ -49,7 +61,8 @@
       "hot",
       "tears",
       "fist",
-      "unknown"
+      "unknown",
+      "examples"
     ],
     "text": true
   },
@@ -68,7 +81,8 @@
       "happy",
       "angry",
       "worried",
-      "afraid"
+      "afraid",
+      "sorry"
     ],
     "text": false
   },
@@ -81,7 +95,9 @@
       "happy",
       "angry",
       "worried",
-      "afraid"
+      "afraid",
+      "sorry",
+      "all"
     ],
     "text": false
   },
@@ -102,7 +118,8 @@
   "09": {
     "choices": [
       "use",
-      "unknown"
+      "unknown",
+      "change"
     ],
     "text": true
   },
@@ -160,7 +177,7 @@
       "play",
       "continue"
     ],
-    "text": false
+    "text": true
   },
   "18": {
     "choices": [
@@ -169,7 +186,7 @@
       "encourage",
       "back"
     ],
-    "text": false
+    "text": true
   },
   "19": {
     "choices": [
@@ -233,7 +250,8 @@
   },
   "26A": {
     "choices": [
-      "use"
+      "use",
+      "skip"
     ],
     "text": true
   },

@@ -3,15 +3,20 @@
 import asyncio
 
 from app.adapters.language import ChatLanguage
+from app.adapters.solar import SolarClient
 from app.domain.engine import THANKS, advance
 from app.domain.models import Flow
+from app.services.guided import GuidedTurn
 
 
 class Turn:
-    def __init__(self, language: ChatLanguage | None):
+    def __init__(self, language: ChatLanguage | None, solar: SolarClient | None = None):
+        self.solar = solar
         self.language = language
 
     async def __call__(self, flow: Flow, kind: str, value: str) -> str | None:
+        if flow.guided:
+            return await GuidedTurn(flow, self.solar).run(kind, value)
         language = self.language
         loop = asyncio.get_running_loop()
         deadline = loop.time() + (

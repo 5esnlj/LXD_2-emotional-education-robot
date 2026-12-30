@@ -13,6 +13,10 @@ class Facts:
     with_other: bool | None = None
     intense: bool = False
     summary: str = ""
+    category: str = "unknown"
+    valence: str = "unknown"
+    deferred: list[str] = field(default_factory=list)
+    status: str = "ready"
 
 
 def is_harm(text: str) -> bool:

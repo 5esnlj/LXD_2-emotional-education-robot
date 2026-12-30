@@ -10,6 +10,7 @@ from time import monotonic
 from uuid import UUID, uuid4
 
 from app.adapters.language import ChatLanguage
+from app.adapters.solar import SolarClient
 from app.adapters.store import Store
 from app.api import Event, View
 from app.config import Settings
@@ -55,6 +56,7 @@ class Session:
             choices=[{"id": k, "label": v} for k, v in question.choices.items()],
             face=screen["face"],
             acceptsText=question.text,
+            emphasizeHelp=point.emphasize_help,
             controls=question.controls,
             waitSec=screen["waitSec"],
             expiresAt=self.expires,
@@ -68,7 +70,10 @@ class Sessions:
         self.ttl = settings.session_ttl_seconds
         self.clock = clock
         self.store = Store(settings.store_path)
-        self.process = Turn(ChatLanguage.configured(settings))
+        self.mode = settings.ai_mode
+        self.process = Turn(
+            ChatLanguage.configured(settings), SolarClient.configured(settings)
+        )
 
     @asynccontextmanager
     async def lifespan(self, app):
@@ -118,11 +123,15 @@ class Sessions:
         session.deadline = self.clock() + self.ttl
         session.expires = datetime.now(UTC) + timedelta(seconds=self.ttl)
 
-    async def start(self, nickname):
+    async def start(self, nickname, version="0.2"):
         if not await asyncio.to_thread(self.store.available):
             raise Problem("STORE_UNAVAILABLE")
         session = Session(
-            Flow(nickname),
+            Flow(
+                nickname,
+                guided=self.mode == "solar"
+                or (version == "0.3" and self.mode != "remote"),
+            ),
             self.clock() + self.ttl,
             datetime.now(UTC) + timedelta(seconds=self.ttl),
         )

@@ -109,7 +109,7 @@ def advance_play(flow: Flow, kind: str, value: str) -> None:
     elif value == "large":
         play.large_count += 1
         if play.large_count == 3:
-            flow.play = None
+            flow.play = flow.game = None
             flow.go("28")
         else:
             flow.go("22", "retry")

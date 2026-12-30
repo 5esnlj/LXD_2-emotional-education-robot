@@ -16,7 +16,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         lifespan=sessions.lifespan,
         title="LXD2 인형 대화 API",
-        version="0.2.0",
+        version="0.3.0",
         redirect_slashes=False,
     )
     app.state.sessions = sessions

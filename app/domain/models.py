@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 from uuid import UUID, uuid4
 
+from .guidance import route
 from .local import Facts
 
 
@@ -15,6 +16,7 @@ class Feeling:
 class Episode:
     id: UUID = field(default_factory=uuid4)
     story: str = ""
+    context: str = ""
     facts: Facts = field(default_factory=Facts)
     actor: str = "친구A"
     rejects: int = 0
@@ -35,6 +37,17 @@ class Episode:
     practice: str = ""
     reply: str = ""
     completed: list[str] = field(default_factory=list)
+    examples: list[str] = field(default_factory=list)
+    words: list[str] = field(default_factory=list)
+    fit_checks: set[str] = field(default_factory=set)
+    pending_feeling: Feeling | None = None
+    route: str = ""
+    prior_aggression: bool = False
+    frame: str = "express"
+    attempts: list[str] = field(default_factory=list)
+    asked: set[str] = field(default_factory=set)
+    approved_code: str = ""
+    approved_praise: str = ""
 
 
 @dataclass
@@ -43,6 +56,11 @@ class Position:
     phase: str = "main"
     mode: str = "none"
     reflection: str = ""
+    emphasize_help: bool = False
+    question: str = ""
+    # Keeping the input with its question lets a regulation break suspend
+    # the whole safety check, even if a second check occurs during play.
+    pending_safety: tuple["Position", str] | None = None
 
 
 @dataclass
@@ -53,6 +71,15 @@ class Play:
     option: str = ""
     checked: bool = False
     large_count: int = 0
+    preference: str = ""
+
+
+@dataclass
+class WordGame:
+    mode: str
+    round_index: int = 0
+    mistakes: int = 0
+    feedback: str = ""
 
 
 @dataclass
@@ -66,11 +93,15 @@ class Flow:
     play: Play | None = None
     pause_point: Position | None = None
     idle: int = 0
+    guided: bool = False
+    game: WordGame | None = None
 
     def express(self):
         facts = self.episode.facts
         if facts.safety != "none":
             self.go("27A")
+        elif self.guided and facts.with_other:
+            route(self)
         else:
             self.go("23" if facts.with_other else "24")
 
