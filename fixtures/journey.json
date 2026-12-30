@@ -1,0 +1,217 @@
+{
+  "start": {
+    "nickname": "별이"
+  },
+  "initialState": "02",
+  "events": [
+    {
+      "fromState": "02",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000001",
+        "revision": 0,
+        "type": "choice",
+        "value": "journey"
+      },
+      "expectedStatus": 200,
+      "expectedState": "03A"
+    },
+    {
+      "fromState": "03A",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000002",
+        "revision": 1,
+        "type": "choice",
+        "value": "next"
+      },
+      "expectedStatus": 200,
+      "expectedState": "03B"
+    },
+    {
+      "fromState": "03B",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000003",
+        "revision": 2,
+        "type": "text",
+        "value": "학교에서 짝꿍이 내 지우개를 안 돌려줬어."
+      },
+      "expectedStatus": 200,
+      "expectedState": "03C"
+    },
+    {
+      "fromState": "03C",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000004",
+        "revision": 3,
+        "type": "choice",
+        "value": "yes"
+      },
+      "expectedStatus": 200,
+      "expectedState": "04"
+    },
+    {
+      "fromState": "04",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000005",
+        "revision": 4,
+        "type": "choice",
+        "value": "hot"
+      },
+      "expectedStatus": 200,
+      "expectedState": "05"
+    },
+    {
+      "fromState": "05",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000006",
+        "revision": 5,
+        "type": "text",
+        "value": "지우개를 돌려주길 바랐어."
+      },
+      "expectedStatus": 200,
+      "expectedState": "06"
+    },
+    {
+      "fromState": "06",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000007",
+        "revision": 6,
+        "type": "choice",
+        "value": "upset"
+      },
+      "expectedStatus": 200,
+      "expectedState": "08A"
+    },
+    {
+      "fromState": "08A",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000008",
+        "revision": 7,
+        "type": "choice",
+        "value": "next"
+      },
+      "expectedStatus": 200,
+      "expectedState": "08B"
+    },
+    {
+      "fromState": "08B",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000009",
+        "revision": 8,
+        "type": "choice",
+        "value": "yes"
+      },
+      "expectedStatus": 200,
+      "expectedState": "09"
+    },
+    {
+      "fromState": "09",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-00000000000a",
+        "revision": 9,
+        "type": "choice",
+        "value": "use"
+      },
+      "expectedStatus": 200,
+      "expectedState": "10"
+    },
+    {
+      "fromState": "10",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-00000000000b",
+        "revision": 10,
+        "type": "choice",
+        "value": "done"
+      },
+      "expectedStatus": 200,
+      "expectedState": "11"
+    },
+    {
+      "fromState": "11",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-00000000000c",
+        "revision": 11,
+        "type": "text",
+        "value": "내 건데 돌려주지 않아서."
+      },
+      "expectedStatus": 200,
+      "expectedState": "12"
+    },
+    {
+      "fromState": "12",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-00000000000d",
+        "revision": 12,
+        "type": "choice",
+        "value": "no"
+      },
+      "expectedStatus": 200,
+      "expectedState": "16"
+    },
+    {
+      "fromState": "16",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-00000000000e",
+        "revision": 13,
+        "type": "choice",
+        "value": "medium"
+      },
+      "expectedStatus": 200,
+      "expectedState": "23"
+    },
+    {
+      "fromState": "23",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-00000000000f",
+        "revision": 14,
+        "type": "choice",
+        "value": "no"
+      },
+      "expectedStatus": 200,
+      "expectedState": "24"
+    },
+    {
+      "fromState": "24",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000010",
+        "revision": 15,
+        "type": "text",
+        "value": "지우개를 안 돌려줬을 때 서운했어. 다음엔 쓰고 돌려줘."
+      },
+      "expectedStatus": 200,
+      "expectedState": "26A"
+    },
+    {
+      "fromState": "26A",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000011",
+        "revision": 16,
+        "type": "choice",
+        "value": "use"
+      },
+      "expectedStatus": 200,
+      "expectedState": "26B"
+    },
+    {
+      "fromState": "26B",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000012",
+        "revision": 17,
+        "type": "choice",
+        "value": "done"
+      },
+      "expectedStatus": 200,
+      "expectedState": "29"
+    },
+    {
+      "fromState": "29",
+      "body": {
+        "eventId": "00000000-0000-4000-8000-000000000013",
+        "revision": 18,
+        "type": "choice",
+        "value": "finish"
+      },
+      "expectedStatus": 204,
+      "expectedState": null
+    }
+  ]
+}

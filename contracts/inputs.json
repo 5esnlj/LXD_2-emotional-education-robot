@@ -1,0 +1,282 @@
+{
+  "01": {
+    "choices": [],
+    "text": false
+  },
+  "02": {
+    "choices": [
+      "journey",
+      "regulate",
+      "guide",
+      "finish"
+    ],
+    "text": false
+  },
+  "03A": {
+    "choices": [
+      "next"
+    ],
+    "text": false
+  },
+  "03B": {
+    "choices": [
+      "example",
+      "self",
+      "observer",
+      "school",
+      "outside",
+      "concern",
+      "safe",
+      "unsure",
+      "alone",
+      "with_other",
+      "actor_1",
+      "actor_2"
+    ],
+    "text": true
+  },
+  "03C": {
+    "choices": [
+      "yes",
+      "retry",
+      "explore",
+      "skip"
+    ],
+    "text": false
+  },
+  "04": {
+    "choices": [
+      "hot",
+      "tears",
+      "fist",
+      "unknown"
+    ],
+    "text": true
+  },
+  "05": {
+    "choices": [
+      "unknown"
+    ],
+    "text": true
+  },
+  "06": {
+    "choices": [
+      "more",
+      "free",
+      "sad",
+      "upset",
+      "happy",
+      "angry",
+      "worried",
+      "afraid"
+    ],
+    "text": false
+  },
+  "07": {
+    "choices": [
+      "free",
+      "unknown",
+      "sad",
+      "upset",
+      "happy",
+      "angry",
+      "worried",
+      "afraid"
+    ],
+    "text": false
+  },
+  "08A": {
+    "choices": [
+      "next"
+    ],
+    "text": false
+  },
+  "08B": {
+    "choices": [
+      "yes",
+      "no",
+      "free"
+    ],
+    "text": false
+  },
+  "09": {
+    "choices": [
+      "use",
+      "unknown"
+    ],
+    "text": true
+  },
+  "10": {
+    "choices": [
+      "more",
+      "done"
+    ],
+    "text": false
+  },
+  "11": {
+    "choices": [
+      "unknown",
+      "explore_other"
+    ],
+    "text": true
+  },
+  "12": {
+    "choices": [
+      "yes",
+      "no"
+    ],
+    "text": false
+  },
+  "13": {
+    "choices": [
+      "unknown"
+    ],
+    "text": true
+  },
+  "14": {
+    "choices": [
+      "unseen",
+      "skip"
+    ],
+    "text": true
+  },
+  "15": {
+    "choices": [
+      "next"
+    ],
+    "text": false
+  },
+  "16": {
+    "choices": [
+      "small",
+      "medium",
+      "large",
+      "skip"
+    ],
+    "text": false
+  },
+  "17": {
+    "choices": [
+      "play",
+      "continue"
+    ],
+    "text": false
+  },
+  "18": {
+    "choices": [
+      "breathe",
+      "count",
+      "encourage",
+      "back"
+    ],
+    "text": false
+  },
+  "19": {
+    "choices": [
+      "done",
+      "stop"
+    ],
+    "text": false
+  },
+  "20": {
+    "choices": [
+      "numbers",
+      "colors",
+      "done",
+      "stop"
+    ],
+    "text": false
+  },
+  "21": {
+    "choices": [
+      "slowly",
+      "upset",
+      "again",
+      "done",
+      "stop"
+    ],
+    "text": true
+  },
+  "22": {
+    "choices": [
+      "same",
+      "changed",
+      "small",
+      "medium",
+      "large",
+      "repeat",
+      "choose",
+      "back"
+    ],
+    "text": true
+  },
+  "23": {
+    "choices": [
+      "yes",
+      "no",
+      "skip"
+    ],
+    "text": false
+  },
+  "24": {
+    "choices": [
+      "skip"
+    ],
+    "text": true
+  },
+  "25": {
+    "choices": [
+      "skip",
+      "cancel"
+    ],
+    "text": true
+  },
+  "26A": {
+    "choices": [
+      "use"
+    ],
+    "text": true
+  },
+  "26B": {
+    "choices": [
+      "repeat",
+      "done"
+    ],
+    "text": false
+  },
+  "27A": {
+    "choices": [
+      "use",
+      "help"
+    ],
+    "text": true
+  },
+  "27B": {
+    "choices": [
+      "next"
+    ],
+    "text": false
+  },
+  "28": {
+    "choices": [
+      "yes",
+      "no",
+      "next"
+    ],
+    "text": false
+  },
+  "29": {
+    "choices": [
+      "new",
+      "finish"
+    ],
+    "text": false
+  },
+  "30": {
+    "choices": [
+      "resume",
+      "finish"
+    ],
+    "text": false
+  }
+}

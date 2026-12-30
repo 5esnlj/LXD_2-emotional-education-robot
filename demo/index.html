@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>마음숲 · 두리와 마음 이야기</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/demo/style.css">
+  <script defer src="/demo/client.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <path fill="#16755d" d="M20 37C-18 15 10 -2 20 17C30 -2 58 15 20 37Z"/>
+        <path fill="#8cbb4a" d="M20 12Q17 1 32 1Q32 13 20 12Z"/>
+      </svg>마음숲
+    </div>
+    <div id="controls"></div>
+  </header>
+  <main>
+    <div class="scene">
+      <svg viewBox="0 0 500 490" role="img" aria-label="새싹을 단 강아지 두리">
+        <defs>
+          <linearGradient id="fur" x2="0" y2="1">
+            <stop stop-color="#fffdf1"/><stop offset="1" stop-color="#ffe5b5"/>
+          </linearGradient>
+          <linearGradient id="ear" x2=".3" y2="1">
+            <stop stop-color="#e8a360"/><stop offset="1" stop-color="#ce7543"/>
+          </linearGradient>
+          <g id="flower">
+            <path fill="#fffdf2" d="M0 -8C6 -30 23 -17 9 -4C33 -3 23 16 6 7C15 27 -9 30 -6 8C-25 21 -31 -4 -9 -3C-26 -17 -6 -30 0 -8"/>
+            <circle r="6" fill="#ffc549"/>
+          </g>
+          <path id="star" fill="#ffba4d" d="M0 -20Q3 -2 15 0Q2 2 0 20Q-3 2 -15 0Q-2 -3 0 -20"/>
+        </defs>
+        <circle cx="239" cy="247" r="218" fill="#d3eee2"/>
+        <path d="M42 170Q-6 154 39 131Q44 87 91 103Q126 95 133 132Q187 155 129 170Z" fill="#fff"/>
+        <path d="M351 96Q324 72 359 68Q374 19 406 54Q440 42 439 71Q483 90 437 96Z" fill="#fff"/>
+        <g fill="#a1d89c">
+          <path d="M0 380Q47 325 64 350Q52 300 93 307Q103 230 155 326L180 427Z"/>
+          <path d="M311 421Q320 298 378 324Q423 237 439 329Q467 311 489 382Z"/>
+        </g>
+        <ellipse cx="249" cy="405" rx="245" ry="57" fill="#a8d992"/>
+        <ellipse cx="249" cy="424" rx="146" ry="26" fill="#80bb82"/>
+        <use href="#flower" x="40" y="394"/><use href="#flower" x="447" y="368"/>
+        <use href="#flower" transform="translate(80 430) scale(.63)"/>
+        <use href="#star" x="436" y="169"/><use href="#star" transform="translate(469 145) scale(.58)"/>
+        <use href="#star" x="34" y="228"/>
+        <g id="pup" stroke="#70412e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M329 381Q395 394 383 345Q407 318 416 364Q423 418 338 416" fill="url(#ear)"/>
+          <path d="M163 281Q78 437 246 430Q422 442 337 284" fill="url(#fur)"/>
+          <path d="M151 293Q175 375 249 388Q322 366 345 298" fill="#32ad84"/>
+          <circle cx="249" cy="355" r="17" fill="#ffc553"/>
+          <g fill="url(#fur)">
+            <ellipse cx="160" cy="397" rx="49" ry="43" transform="rotate(32 160 397)"/>
+            <ellipse cx="340" cy="397" rx="49" ry="43" transform="rotate(-32 340 397)"/>
+          </g>
+          <path d="M174 139C106 50 84 157 68 191Q40 271 120 233L179 186M325 137C397 49 417 167 434 190Q459 275 378 231L320 175" fill="url(#ear)"/>
+          <path d="M249 85C158 82 101 153 98 224C95 298 170 325 248 325C338 325 406 295 401 222C395 143 340 83 249 85Z" fill="url(#fur)"/>
+          <path d="M249 91Q238 57 218 52" fill="none" stroke="#327355" stroke-width="7"/>
+          <path d="M243 73Q201 84 186 39Q234 24 243 73Z" fill="#96ce5c" stroke="#327355"/>
+          <path d="M245 72Q244 21 310 18Q306 78 245 72Z" fill="#69bc69" stroke="#327355"/>
+          <g fill="#ffb49a" stroke="none"><ellipse cx="157" cy="247" rx="25" ry="14"/><ellipse cx="342" cy="247" rx="25" ry="14"/></g>
+          <g class="eyes" fill="#4a3229" stroke="none">
+            <ellipse cx="183" cy="209" rx="12" ry="16"/><ellipse cx="316" cy="209" rx="12" ry="16"/>
+            <circle cx="179" cy="203" r="4" fill="white"/><circle cx="312" cy="203" r="4" fill="white"/>
+          </g>
+          <path class="rest" d="M162 214Q181 229 201 214M298 214Q316 229 335 214" fill="none" stroke-width="7"/>
+          <ellipse cx="249" cy="249" rx="53" ry="39" fill="#fff9eb" stroke="none"/>
+          <path d="M236 229Q249 221 262 229Q262 242 249 243Q236 241 236 229Z" fill="#573528"/>
+          <path d="M249 242Q241 261 222 249M249 242Q257 261 276 249" fill="none"/>
+          <path class="smile" d="M233 254Q246 292 265 254Q253 253 249 244Q244 256 233 254Z" fill="#f48e82" stroke-width="4"/>
+        </g>
+      </svg>
+      <div class="tag">두리</div>
+    </div>
+    <section aria-labelledby="caption">
+      <p id="intro">안녕! 나는 두리야.</p>
+      <h1 id="caption" aria-live="polite">어떤 별명으로 시작할까?</h1>
+      <div id="breath" hidden></div>
+      <button id="count" hidden></button>
+      <form id="form" autocomplete="off">
+        <input id="answer" aria-label="별명" maxlength="16" placeholder="별명을 적어 줘" autocomplete="off">
+        <div id="presets">
+          <button type="button">별이</button><button type="button">하늘이</button><button type="button">햇살이</button>
+        </div>
+        <button id="submit" type="submit">시작하기 <span>→</span></button>
+      </form>
+      <div id="choices"></div>
+      <p id="status" role="status"></p>
+    </section>
+  </main>
+  <footer>진짜 이름 대신 별명을 쓰고, 연락처는 적지 않아도 돼.</footer>
+</body>
+</html>

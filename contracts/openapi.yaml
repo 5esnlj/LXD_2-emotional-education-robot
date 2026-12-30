@@ -1,0 +1,367 @@
+openapi: 3.1.0
+info:
+  title: LXD2 인형 대화 API
+  version: 0.2.0
+servers:
+- url: http://127.0.0.1:8000/api/v1
+paths:
+  /health:
+    get:
+      operationId: health
+      summary: 프로세스 확인
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /sessions:
+    post:
+      operationId: start
+      summary: 별명으로 시작
+      responses:
+        '201':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/View'
+        '422':
+          description: 입력 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 일시적 처리 불가
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Start'
+  /sessions/{sessionId}:
+    parameters: &id001
+    - name: sessionId
+      in: path
+      required: true
+      schema: &id002
+        type: string
+        format: uuid
+    get:
+      operationId: current
+      summary: 현재 화면 조회
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/View'
+        '404':
+          description: 세션 없음 또는 만료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      operationId: discard
+      summary: 저장 없이 세션 닫기
+      responses:
+        '204':
+          description: 성공
+  /sessions/{sessionId}/events:
+    parameters: *id001
+    post:
+      operationId: submit
+      summary: 확정 입력 또는 제어
+      responses:
+        '200':
+          description: 성공
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/View'
+        '404':
+          description: 세션 없음 또는 만료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 버전 또는 요청 ID 충돌
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 입력 오류
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 일시적 처리 불가
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '204':
+          description: finish 처리로 세션 종료
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Event'
+  /sessions/{sessionId}/activity:
+    parameters: *id001
+    post:
+      operationId: activity
+      summary: 실제 조작 시 만료 시각 갱신
+      responses:
+        '204':
+          description: 성공
+        '404':
+          description: 세션 없음 또는 만료
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Start:
+      type: object
+      additionalProperties: false
+      required:
+      - nickname
+      properties:
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 16
+          pattern: \S
+    Choice:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - label
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: \S
+        label:
+          type: string
+          minLength: 1
+          maxLength: 80
+          pattern: \S
+    Health:
+      type: object
+      additionalProperties: false
+      required:
+      - status
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: string
+          enum:
+          - SESSION_GONE
+          - STALE
+          - REUSED_ID
+          - INVALID_EVENT
+          - INVALID_BODY
+          - BUSY
+          - STORE_UNAVAILABLE
+        message:
+          type: string
+          minLength: 1
+          maxLength: 160
+          pattern: \S
+    View:
+      type: object
+      additionalProperties: false
+      required:
+      - sessionId
+      - revision
+      - stateId
+      - phase
+      - mode
+      - caption
+      - face
+      - choices
+      - acceptsText
+      - controls
+      - waitSec
+      - saveStatus
+      - expiresAt
+      properties:
+        sessionId: *id002
+        revision: &id003
+          type: integer
+          minimum: 0
+        stateId:
+          type: string
+          enum:
+          - '01'
+          - '02'
+          - 03A
+          - 03B
+          - 03C
+          - '04'
+          - '05'
+          - '06'
+          - '07'
+          - 08A
+          - 08B
+          - 09
+          - '10'
+          - '11'
+          - '12'
+          - '13'
+          - '14'
+          - '15'
+          - '16'
+          - '17'
+          - '18'
+          - '19'
+          - '20'
+          - '21'
+          - '22'
+          - '23'
+          - '24'
+          - '25'
+          - 26A
+          - 26B
+          - 27A
+          - 27B
+          - '28'
+          - '29'
+          - '30'
+        phase:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: \S
+        mode:
+          type: string
+          enum:
+          - self
+          - other
+          - none
+        caption:
+          type: string
+          minLength: 1
+          maxLength: 1500
+          pattern: \S
+        face:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: \S
+        choices:
+          type: array
+          items:
+            $ref: '#/components/schemas/Choice'
+        acceptsText:
+          type: boolean
+        controls:
+          type: array
+          items:
+            type: string
+            enum:
+            - pause
+            - help
+            - regulate
+            - idle
+            - continue
+        waitSec: *id003
+        saveStatus:
+          type: string
+          enum:
+          - none
+          - saved
+          - skipped
+          - failed
+        expiresAt:
+          type: string
+          format: date-time
+    Event:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - eventId
+        - revision
+        - type
+        - value
+        properties:
+          eventId: *id002
+          revision: *id003
+          type:
+            type: string
+            enum:
+            - choice
+          value:
+            type: string
+            minLength: 1
+            maxLength: 64
+            pattern: \S
+      - type: object
+        additionalProperties: false
+        required:
+        - eventId
+        - revision
+        - type
+        - value
+        properties:
+          eventId: *id002
+          revision: *id003
+          type:
+            type: string
+            enum:
+            - text
+          value:
+            type: string
+            minLength: 1
+            maxLength: 1000
+            pattern: \S
+      - type: object
+        additionalProperties: false
+        required:
+        - eventId
+        - revision
+        - type
+        - value
+        properties:
+          eventId: *id002
+          revision: *id003
+          type:
+            type: string
+            enum:
+            - control
+          value:
+            type: string
+            enum:
+            - pause
+            - help
+            - regulate
+            - idle
+            - continue

@@ -1,0 +1,60 @@
+* {box-sizing:border-box}
+[hidden],:empty:is(#status,#choices) {display:none!important}
+:root {font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif; color:#233f36; background:#f8f8ed; word-break:keep-all}
+body {min-height:100svh; margin:0; display:flex; flex-direction:column; align-items:center; background:radial-gradient(ellipse at 10% 60%,#e2f2d9,transparent 60%),radial-gradient(circle at top right,#fff0d0,transparent 42%)}
+header,main {width:min(1100px,92%); display:flex; align-items:center; justify-content:space-between}
+header {padding:32px 0; gap:12px}
+.brand {display:flex; align-items:center; color:#14674f; font-size:28px; font-weight:900; letter-spacing:-2px; gap:7px; flex-shrink:0}
+main {margin:auto; gap:4%; padding:20px 0 54px}
+.scene {width:45%; position:relative}
+.scene svg {width:100%; display:block}
+.tag {color:white; background:#206e56; font-size:20px; border-radius:30px; font-weight:800; padding:6px 27px; position:absolute; bottom:2%; left:50%; transform:translateX(-50%)}
+section {width:51%; padding:clamp(28px,4vw,54px); border-radius:42px; background:#fffefb; box-shadow:0 12px 0 #293c2510, 0 20px 66px #4b522015; border:2px solid #f3f0de}
+p {margin:0}
+#intro {font-weight:700; font-size:20px; color:#247455; margin-bottom:10px}
+h1 {font-size:clamp(26px,2.5vw,34px); line-height:1.43; margin:0 0 27px; letter-spacing:-.05em; overflow-wrap:anywhere; white-space:pre-wrap}
+input,button {font:inherit; color:inherit; font-size:20px; border:2px solid #dae3d7; padding:16px; border-radius:18px; font-weight:700; background:#fff}
+button {cursor:pointer; transition:background .15s,transform .15s; box-shadow:0 3px 0 #243f360c}
+button:hover {background:#e1f5e5; transform:translateY(-2px)}
+button:active {transform:translateY(1px)}
+button:disabled {opacity:.65; cursor:wait}
+:focus-visible {outline:3px solid #e0a22e; outline-offset:3px}
+input {width:100%; font-weight:500; background:#fafbf6}
+#presets,#controls {display:flex; gap:10px; flex-wrap:wrap}
+#controls {justify-content:flex-end}
+#presets {margin:16px 0 28px}
+#presets button,#controls button {border-radius:40px; font-size:17px; padding:9px 18px; color:#255d48}
+#presets button {background:#f1f7e5; border-color:transparent; box-shadow:none}
+#presets button.selected {border-color:#28755e}
+#submit {margin-top:12px; width:100%; font-size:22px; border:none; color:white; background:#187359; box-shadow:0 5px 0 #105641}
+#submit:hover {background:#105f49}
+#submit span {margin-left:8px}
+#choices {margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)); gap:14px}
+#choices button:only-child,#choices button[data-id=journey] {background:#187359; border-color:#187359; color:white; grid-column:1/-1}
+#choices button[data-id=regulate] {background:#fff1cd; border-color:#f7dc97; grid-column:1/-1}
+#controls button[data-id=help] {background:#ffeedc; border-color:#f9d2aa; color:#853918}
+#status {margin-top:22px; font-size:17px; color:#805021}
+footer {font-size:15px; color:#546757; margin:10px 20px 30px; text-align:center}
+.rest, .calm .smile, .sleep .eyes, .sleep .smile {display:none}
+.sleep .rest {display:block}
+@media(max-width:760px) {
+  header {padding:14px 0}
+  .brand {font-size:21px; gap:2px}
+  .brand svg {width:27px}
+  #controls {gap:5px}
+  #controls button {font-size:14px; padding:8px 10px}
+  main {flex-direction:column; gap:20px; padding:0 0 22px}
+  .scene {width:min(54vw,28vh)}
+  .tag {font-size:15px; padding:4px 18px; bottom:-3%}
+  section {width:min(100%,530px); padding:24px 20px; border-radius:28px}
+  #intro {font-size:17px}
+  h1 {font-size:24px; margin-bottom:16px}
+  #presets {margin:12px 0; gap:6px}
+  #presets button {padding:8px 13px; font-size:16px}
+  #choices {grid-template-columns:repeat(2,1fr); gap:10px}
+  button,input,#submit {font-size:17px; padding:13px 9px}
+}
+h1 {text-wrap:balance}
+#choices button:last-child:nth-child(odd) {grid-column:1/-1}
+#breath {margin:auto; width:146px; height:146px; border-radius:50%; background:radial-gradient(circle at 40% 38%,#d3f2aa,#53bb8c); border:6px solid #2a9066}
+#count {display:block; margin:auto; border-radius:50px; padding:20px 36px; background:#fff1cd}
