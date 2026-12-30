@@ -8,12 +8,46 @@ const saved = {none: "", saved: "연습한 내용을 한 줄로 남겼어.", ski
 let view = null, pending = false, generation = 0;
 let idleTimer, expiryTimer, lastActivity = 0;
 
+// The prototype's six expression sheets, in PDF order.
+const faceNames = {
+  smile: "기본", listen: "듣는 중", cheer: "격려",
+  neutral: "중립", calm: "차분", worry: "걱정"
+};
+const faces = {
+  미소: "smile", 경청: "listen", 격려: "cheer", "카드 표정": "neutral",
+  숫자: "neutral", "호흡 원": "calm", 정지: "calm", 공감: "calm"
+};
+
+function showFace(screen) {
+  const concerned = ["27A", "28"].includes(screen?.stateId);
+  const face = concerned ? "worry" : (faces[screen?.face] ?? "smile");
+  const image = el("expression");
+  const path = "/demo/faces/" + face + ".png";
+  if (image.getAttribute("src") !== path) image.src = path;
+  image.alt = "두리의 " + faceNames[face] + " 표정";
+  image.dataset.face = face;
+}
+
+function addIcon(button, id) {
+  if (!el("icon-" + id)) return;
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS(icon.namespaceURI, "use");
+  use.setAttribute("href", "#icon-" + id);
+  icon.setAttribute("aria-hidden", "true");
+  icon.append(use);
+  button.prepend(icon);
+}
+
 function buttons(parent, items, kind) {
   el(parent).replaceChildren();
   for (const item of items) {
     const button = document.createElement("button");
     button.textContent = item.label;
     button.dataset.id = item.id;
+    if (view?.stateId === "02" && ["guide", "finish"].includes(item.id)) {
+      button.className = "minor";
+    }
+    addIcon(button, item.id);
     button.onclick = () => send(kind, item.id);
     el(parent).append(button);
   }
@@ -32,29 +66,36 @@ function expireAt(date) {
   expiryTimer = setTimeout(() => render(null, "시간이 지나서 이야기를 닫았어."), Math.max(0, date - Date.now()));
 }
 
-function render(next, message = "") {
+function render(next, message = "다음에 또 만나!") {
   ++generation;
   pending = false;
   clearTimeout(expiryTimer);
   view = next;
   if (!view) lastActivity = 0;
   const state = view?.stateId;
-  el("intro").hidden = !!view;
-  el("caption").textContent = view?.caption ?? "어떤 별명으로 시작할까?";
-  el("presets").hidden = !!view;
-  el("form").hidden = !!view && !view.acceptsText;
-  el("submit").textContent = view ? "말다했어" : "시작하기  →";
+  el("caption").textContent = view?.caption ?? message;
+  el("caption").scrollTop = 0;
+  el("form").hidden = !view?.acceptsText;
+  el("restart").hidden = !!view;
   el("answer").value = "";
-  el("answer").maxLength = view ? 1000 : 16;
-  el("answer").placeholder = view ? "여기에 답해 줘" : "별명을 적어 줘";
-  el("answer").setAttribute("aria-label",view ? "내 이야기" : "별명");
-  for (const b of document.querySelectorAll("#presets button")) b.classList.remove("selected");
-  el("status").textContent = message || saved[view?.saveStatus] || "";
-  buttons("choices", view?.choices ?? [], "choice");
-  buttons("controls", (view?.controls ?? []).filter(k => k !== "idle")
-    .map(id => ({id,label:controlNames[id]})), "control");
-  el("pup").classList.toggle("sleep", ["19","30"].includes(state));
-  el("pup").classList.toggle("calm", ["경청","공감"].includes(view?.face));
+  el("status").textContent = saved[view?.saveStatus] || "";
+  const controls = (view?.controls ?? []).filter(id => id !== "idle")
+    .map(id => ({id, label:controlNames[id]}));
+  const choices = view?.choices ?? [];
+  const continuing = controls.filter(item => item.id === "continue");
+  buttons("controls", controls.filter(item => item.id !== "continue"), "control");
+  if (continuing.length) buttons("choices", continuing, "control");
+  else buttons("choices", choices, "choice");
+  el("choices").classList.toggle("home", state === "02" && !continuing.length);
+  el("choices").classList.toggle("cards", ["06","07"].includes(state));
+  showFace(view);
+  // Leave room between the eyes for short responses. Longer forms need their own space.
+  const simple = !view?.acceptsText && !["19","20"].includes(state)
+    && choices.length <= 2 && choices.every(item => item.label.length <= 10)
+    && el("caption").textContent.length <= 38;
+  const main = document.querySelector("main");
+  main.classList.toggle("full-face", simple);
+  main.classList.toggle("menu", state === "02" && !continuing.length);
   showGame(view);
   if (view) expireAt(Date.parse(view.expiresAt));
   setPending(false);
@@ -63,7 +104,7 @@ function render(next, message = "") {
 function setPending(busy) {
   pending = busy;
   for (const b of document.querySelectorAll("button,input")) {
-    b.disabled = busy && !["pause","help"].includes(b.dataset.id);
+    b.disabled = busy && !(b.closest("#controls") && ["pause","help"].includes(b.dataset.id));
   }
   scheduleIdle();
 }
@@ -76,21 +117,41 @@ async function sync(url, token) {
   if (token === generation) render(current);
 }
 
+async function start() {
+  if (pending || view) return;
+  const token = ++generation;
+  setPending(true);
+  el("caption").textContent = "잠깐만 기다려 줘.";
+  el("restart").hidden = true;
+  try {
+    const response = await fetch(endpoint, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({nickname:"친구"})
+    });
+    const data = await response.json();
+    if (token !== generation) return;
+    if (response.ok) render(data);
+    else render(null, data.message ?? "잠시 후 다시 시작해 줘.");
+  } catch {
+    if (token === generation) render(null, "연결을 확인하고 다시 시작해 줘.");
+  }
+}
+
 async function send(type, value) {
+  if (!view) return;
   if (pending && !(type === "control" && ["pause","help"].includes(value))) return;
   const token = ++generation;
-  const body = view
-    ? {eventId:crypto.randomUUID(),revision:view.revision,type,value}
-    : {nickname:value || "친구"};
-  const url = view ? endpoint + "/" + view.sessionId : endpoint;
+  const body = {eventId:crypto.randomUUID(), revision:view.revision, type, value};
+  const url = endpoint + "/" + view.sessionId;
   setPending(true);
   el("status").textContent = "생각하고 있어…";
   try {
-    const response = await fetch(view ? url + "/events" : url, {
+    const response = await fetch(url + "/events", {
       method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)
     });
     if (token !== generation) return;
-    if (response.status === 204 || response.status === 404) return render(null);
+    if (response.status === 204) return render(null);
+    if (response.status === 404) return render(null, "시간이 지나서 이야기를 닫았어.");
     if (response.status === 409 || (view && response.status === 503)) return await sync(url,token);
     const data = await response.json();
     if (token !== generation) return;
@@ -110,21 +171,13 @@ async function send(type, value) {
 el("form").onsubmit = e => {
   e.preventDefault();
   const text = el("answer").value.trim();
-  if (view && !text) return el("answer").focus();
+  if (!text) return el("answer").focus();
   send("text", text);
 };
-for (const b of document.querySelectorAll("#presets button")) {
-  b.onclick = () => {
-    el("answer").value = b.textContent;
-    for (const other of b.parentElement.children) other.classList.toggle("selected", other === b);
-  };
-}
+el("restart").onclick = start;
 el("answer").oninput = activity;
 async function activity() {
-  if (!view) {
-    for (const b of document.querySelectorAll("#presets button")) b.classList.remove("selected");
-    return;
-  }
+  if (!view) return;
   scheduleIdle();
   const now = Date.now();
   if (now - lastActivity < 10000) return;
@@ -182,3 +235,5 @@ el("count").onclick = () => {
   if (count < 10) el("count").textContent = ++count;
   activity();
 };
+
+start();
